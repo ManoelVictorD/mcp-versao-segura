@@ -55,6 +55,8 @@ jobs:
         run: |
           ruff check src tests fuzz scripts
           ruff format --check src tests fuzz scripts
+      - name: Typecheck (mypy)
+        run: python -m mypy src
       - name: Bandit (SAST Python)
         run: bandit -r src -ll
       - name: Testes (inclui E2E MCP real)

@@ -35,6 +35,7 @@ dev = [
   "atheris==3.1.0",
   "playwright==1.57.0",
   "pillow==13.0.0",
+  "mypy==2.5.0",
 ]
 
 [project.scripts]
@@ -67,6 +68,8 @@ skips = ["B101"]
 [tool.mypy]
 python_version = "3.12"
 strict = false
+warn_unused_ignores = true
+mypy_path = "src"
 
 # Coverage com threshold (nascimento, piso A81): medido 89,96% em
 # 17/12/2026; fail_under 89 é ratchet logo abaixo; meta >= 90.

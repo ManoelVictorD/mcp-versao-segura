@@ -48,3 +48,13 @@ Servidor MCP local, somente leitura, sem rede, sem shell, sem persistência. A s
 | Canário A49 plantado em 17/12/2026 | URL no README e acima; trava `canary-trava` confere presença sem acessar |
 | Modelo consumidor ignora o veredito e instala mesmo assim | Explicação em linguagem simples em toda resposta reduz, não elimina — limite honesto no README |
 | Configuração com formato não reconhecido | Declarado como erro/entrada inválida, nunca presumido seguro |
+
+## Rate limit (fechamento da quíntupla, 17/12/2026)
+
+O limite é **global por tool** no processo do servidor (janela fixa
+por ferramenta), não por cliente: o MCP roda local via stdio, sem
+identidade de chamador confiável para chavear por cliente. Um
+chamador abusivo local pode, portanto, consumir a cota da tool e
+afetar chamadas legítimas no mesmo processo — risco aceito e
+documentado para o modelo local; quem expuser o servidor em rede
+precisa de limite por cliente no gateway, fora deste escopo.

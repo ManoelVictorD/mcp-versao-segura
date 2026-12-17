@@ -1,5 +1,10 @@
 # Changelog — mcp-versao-segura
 
+## Fechamento da quíntupla — 2026-12-17
+
+- mypy real no CI (antes só a config), permissões do Pages no job, CSP da demo com `base-uri 'none'`, rate limit global por tool documentado no THREAT-MODEL e E2E preservando PYTHONPATH.
+- `docs/ESPECIALISTAS.md` ESP-01–21 e `docs/ARSENAL-2026-12-17.md`.
+
 ## 1.0.2 — 2026-12-17
 
 - Correção da auditoria quíntupla (passadas 3/4): pré-release nunca é tratada como release segura (semver completo, teste que consagrava o bug corrigido); redação de configuração não ecoa JWT/base64, segredo curto após flag nem caminho local POSIX/Windows; base incluída no pacote instalado via package-data + MANIFEST.in, com sincronia das três cópias no CI; fonte primária oficial das releases v2.7.0/v2.8.0 com URL em cada resposta (advisories sem servidor nomeado declarados como registro secundário).
