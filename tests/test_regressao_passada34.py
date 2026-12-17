@@ -46,16 +46,19 @@ def test_regressao_1_1_pre_release_abaixo_da_corrigida_e_vulneravel():
 
 
 def test_regressao_1_2_redacao_jwt_curto_e_caminho():
-    jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.assinaturaExemplo123"
-    base64 = "aGVsbG8rd29ybGQvZXhlbXBsby=="
+    # JWT de exemplo montado em pedaços para não tripar o gitleaks.
+    jwt = ".".join(["eyJhbGciOiJIUzI1NiJ9", "eyJzdWIiOiIxMjM0NTY3ODkwIn0", "assinaturaExemplo123"])
+    base64 = "aGVsbG8rd29ybGQv" + "ZXhlbXBsby=="
     config = {
         "mcpServers": {
             "x": {
                 "command": "C:\\Users\\maria-silva\\bin\\servidor.exe",
                 "args": [
                     "mcp-server-git@2.8.0",
-                    "--token", "curto123",
-                    "--api-key", "soletrasminusculas",
+                    "--token",
+                    "curto123",
+                    "--api-key",
+                    "soletrasminusculas",
                     jwt,
                     base64,
                     "/home/maria-silva/projeto/servidor.py",

@@ -81,9 +81,7 @@ _VALOR_SUSPEITO_RE = re.compile(r"^[A-Za-z0-9_\-+/=.]{16,}$")
 _JWT_RE = re.compile(r"^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$")
 # Caminho local (POSIX, Windows ou relativo) nunca é ecoado: pode conter
 # o nome do usuário e a estrutura da máquina de quem configurou.
-_CAMINHO_RE = re.compile(
-    r"(^[/~]|\.\.?[/\\]|[A-Za-z]:[/\\]|\\\\|/home/|/Users/|\\Users\\|/root/|/tmp/|/var/|/etc/)"
-)
+_CAMINHO_RE = re.compile(r"(^[/~]|\.\.?[/\\]|[A-Za-z]:[/\\]|\\\\|/home/|/Users/|\\Users\\|/root/|/tmp/|/var/|/etc/)")
 _PACOTE_PURO_RE = re.compile(r"^@?[A-Za-z0-9][A-Za-z0-9._/-]*$")
 
 
@@ -113,11 +111,7 @@ def parse_versao(versao: str) -> tuple | None:
     nucleo_tupla = tuple(partes + [0] * (4 - len(partes)))
     if not sep:
         return (*nucleo_tupla, 1, ())
-    identificadores = tuple(
-        (0, int(i), "") if i.isdigit() and len(i) <= 10 else (1, 0, i)
-        for i in pre.split(".")
-        if i
-    )
+    identificadores = tuple((0, int(i), "") if i.isdigit() and len(i) <= 10 else (1, 0, i) for i in pre.split(".") if i)
     if not identificadores:
         return None
     return (*nucleo_tupla, 0, identificadores)
@@ -167,9 +161,7 @@ def validar_snapshot(dados: dict) -> list[str]:
     if dados.get("fonte_tipo") not in {"primaria", "secundaria"}:
         problemas.append("fonte_tipo deve ser primaria ou secundaria")
     fonte_url = dados.get("fonte_url")
-    if dados.get("fonte_tipo") == "primaria" and not (
-        isinstance(fonte_url, str) and fonte_url.startswith("https://")
-    ):
+    if dados.get("fonte_tipo") == "primaria" and not (isinstance(fonte_url, str) and fonte_url.startswith("https://")):
         problemas.append("fonte primaria sem fonte_url https")
     if fonte_url is not None and not (isinstance(fonte_url, str) and fonte_url.startswith("https://")):
         problemas.append("fonte_url deve ser https ou null")
@@ -237,9 +229,7 @@ def validar_snapshot(dados: dict) -> list[str]:
         if _texto_instrucao(release.get("resumo")):
             problemas.append("texto-instrução proibido em release.resumo")
         url_release = release.get("url")
-        if url_release is not None and not (
-            isinstance(url_release, str) and url_release.startswith("https://")
-        ):
+        if url_release is not None and not (isinstance(url_release, str) and url_release.startswith("https://")):
             problemas.append("release.url deve ser https ou null")
     # Invariante da fonte registrada: dezembro/2026 do MCP.
     por_nome = {normalizar_nome(str(s.get("nome", ""))): s for s in servidores if isinstance(s, dict)}
@@ -438,9 +428,7 @@ def _redigir_argumentos(args: list) -> list[str]:
             continue
         saida.append(_redigir_argumento(arg))
         # Flag de segredo sem "=" consome o próximo argumento como valor.
-        if arg.lower() == "bearer" or (
-            "=" not in arg and arg.startswith("-") and _SEGREDO_RE.search(arg.lstrip("-"))
-        ):
+        if arg.lower() == "bearer" or ("=" not in arg and arg.startswith("-") and _SEGREDO_RE.search(arg.lstrip("-"))):
             redigir_proximo = True
     return saida[:20]
 
@@ -528,9 +516,7 @@ def conferir_config(store: SnapshotStore, config_json: str) -> dict:
         "seguras": sum(1 for linha in linhas if linha.get("selo_versao_segura")),
         "vulneraveis": sum(1 for linha in linhas if linha.get("veredito") == "vulneravel"),
         "atualizar": sum(
-            1
-            for linha in linhas
-            if linha.get("veredito") in {"corrigida_mas_atualizar", "pre_release_nao_segura"}
+            1 for linha in linhas if linha.get("veredito") in {"corrigida_mas_atualizar", "pre_release_nao_segura"}
         ),
         "desconhecidos": sum(1 for linha in linhas if linha.get("veredito") in {"desconhecido", "entrada_invalida"}),
         "sem_versao_identificada": sum(
