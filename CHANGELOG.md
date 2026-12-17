@@ -1,5 +1,9 @@
 # Changelog — mcp-versao-segura
 
+## 1.0.2 — 2026-12-17
+
+- Correção da auditoria quíntupla (passadas 3/4): pré-release nunca é tratada como release segura (semver completo, teste que consagrava o bug corrigido); redação de configuração não ecoa JWT/base64, segredo curto após flag nem caminho local POSIX/Windows; base incluída no pacote instalado via package-data + MANIFEST.in, com sincronia das três cópias no CI; fonte primária oficial das releases v2.7.0/v2.8.0 com URL em cada resposta (advisories sem servidor nomeado declarados como registro secundário).
+
 ## 1.0.1 — 2026-12-17
 
 - Canário A49 plantado (README + THREAT-MODEL, URL nunca acessada); estado carregando com skeleton aria-busy; auditoria especializada AUD-01–09 em artefato próprio `docs/AUDITORIA-ESPECIALIZADA.md`.

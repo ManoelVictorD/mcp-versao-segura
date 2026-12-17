@@ -1,0 +1,3 @@
+# Base versionada no sdist e no wheel (package-data).
+include data/snapshot.json data/snapshot.meta.json
+recursive-include src/mcp_versao_segura/data *.json

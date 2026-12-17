@@ -32,7 +32,9 @@ def test_consultar_mcp_server_git():
     assert servidor["versao_recomendada"] == "2.8.0"
     assert servidor["severidade"] == "crítica"
     assert "execução de comando" in servidor["tipo_falha"]
-    assert dados["fonte_data"] == "2026-12-15"
+    assert dados["fonte_data"] == "2026-12-17"
+    assert dados["fonte_tipo"] == "primaria"
+    assert dados["fonte_url"].startswith("https://github.com/modelcontextprotocol/servers/releases/")
     assert dados["validade_ate"] == "2027-01-16"
     assert dados["versao_base"] == "2026.12.17"
 
@@ -148,7 +150,10 @@ def test_comparar_versoes():
     assert comparar_versoes("2.8", "2.8.0") == 0
     assert comparar_versoes("v3", "2.9.9") == 1
     assert comparar_versoes("banana", "2.8.0") is None
-    assert parse_versao("2.8.0-beta.1") == (2, 8, 0, 0)
+    # Regressão auditoria 17/12 (1.1): pré-release < release, nunca igual.
+    assert parse_versao("2.8.0-beta.1") < parse_versao("2.8.0")
+    assert comparar_versoes("2.8.0-beta.1", "2.8.0") == -1
+    assert comparar_versoes("2.7.0-rc.1", "2.7.0") == -1
     assert parse_versao("") is None
 
 

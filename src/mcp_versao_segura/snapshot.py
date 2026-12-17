@@ -23,7 +23,13 @@ from .sanitize import sanitize_text
 
 MAX_RESPOSTA = 65536
 MAX_SERVIDORES_CONFIG = 100
-_DATA = Path(__file__).resolve().parents[2] / "data" / "snapshot.json"
+# Pacote instalado: a base viaja como package-data dentro do pacote
+# (src/mcp_versao_segura/data/snapshot.json, sincronizada com data/).
+# No repo, data/snapshot.json é a fonte editável; as duas cópias são
+# conferidas idênticas por scripts/sync_demo_data.py --check no CI.
+_DATA_PACOTE = Path(__file__).resolve().parent / "data" / "snapshot.json"
+_DATA_REPO = Path(__file__).resolve().parents[2] / "data" / "snapshot.json"
+_DATA = _DATA_PACOTE if _DATA_PACOTE.exists() else _DATA_REPO
 
 CAMPOS_TOPO = {
     "versao",
@@ -31,6 +37,8 @@ CAMPOS_TOPO = {
     "validade_ate",
     "fonte_nome",
     "fonte_data",
+    "fonte_url",
+    "fonte_tipo",
     "servidores",
     "advisories",
     "releases",
@@ -57,7 +65,7 @@ CAMPOS_ADVISORY = {
     "versao_corrigida",
     "observacao",
 }
-CAMPOS_RELEASE = {"versao", "data", "resumo"}
+CAMPOS_RELEASE = {"versao", "data", "resumo", "url"}
 _VERSAO_RE = re.compile(r"^v?\d+(\.\d+){0,3}([-+][0-9A-Za-z.-]+)?$")
 # nome@1.2.3 (npm), nome==1.2.3 / nome~=1.2.3 (pip/uv), @escopo/nome@1.2.3
 _PACOTE_VERSAO_RE = re.compile(
@@ -68,20 +76,57 @@ _SEGREDO_RE = re.compile(
     re.IGNORECASE,
 )
 # Valor com cara de segredo solto num argumento: longo, sem espaço, misto.
-_VALOR_SUSPEITO_RE = re.compile(r"^[A-Za-z0-9_\-]{24,}$")
+# Inclui JWT/base64 (pontos, +, /, =), que a regra anterior deixava ecoar.
+_VALOR_SUSPEITO_RE = re.compile(r"^[A-Za-z0-9_\-+/=.]{16,}$")
+_JWT_RE = re.compile(r"^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$")
+# Caminho local (POSIX, Windows ou relativo) nunca é ecoado: pode conter
+# o nome do usuário e a estrutura da máquina de quem configurou.
+_CAMINHO_RE = re.compile(
+    r"(^[/~]|\.\.?[/\\]|[A-Za-z]:[/\\]|\\\\|/home/|/Users/|\\Users\\|/root/|/tmp/|/var/|/etc/)"
+)
+_PACOTE_PURO_RE = re.compile(r"^@?[A-Za-z0-9][A-Za-z0-9._/-]*$")
 
 
 def _texto_instrucao(valor: object) -> bool:
     return isinstance(valor, str) and sanitize_text(valor) != valor
 
 
-def parse_versao(versao: str) -> tuple[int, ...] | None:
-    """Versão em tupla comparável; None se fora do formato."""
-    if not isinstance(versao, str) or not _VERSAO_RE.match(versao.strip()):
+def parse_versao(versao: str) -> tuple | None:
+    """Versão em tupla comparável (semver); None se fora do formato.
+
+    Pré-release é MENOR que a release do mesmo núcleo: 2.8.0-beta.1 <
+    2.8.0 e 2.7.0-rc.1 < 2.7.0 — nunca tratada como versão corrigida.
+    Identificadores de pré-release comparam como no semver (numérico <
+    alfanumérico, numérico por valor). Metadado de build (+...) não
+    altera precedência. Teto de tamanho evita int() gigante (DoS).
+    """
+    if not isinstance(versao, str) or len(versao.strip()) > 64:
         return None
-    nucleo = versao.strip().lstrip("v").split("-")[0].split("+")[0]
+    texto = versao.strip()
+    if not _VERSAO_RE.match(texto):
+        return None
+    sem_build = texto.lstrip("v").split("+")[0]
+    nucleo, sep, pre = sem_build.partition("-")
+    if any(len(p) > 10 for p in nucleo.split(".")):
+        return None
     partes = [int(p) for p in nucleo.split(".")]
-    return tuple(partes + [0] * (4 - len(partes)))
+    nucleo_tupla = tuple(partes + [0] * (4 - len(partes)))
+    if not sep:
+        return (*nucleo_tupla, 1, ())
+    identificadores = tuple(
+        (0, int(i), "") if i.isdigit() and len(i) <= 10 else (1, 0, i)
+        for i in pre.split(".")
+        if i
+    )
+    if not identificadores:
+        return None
+    return (*nucleo_tupla, 0, identificadores)
+
+
+def eh_pre_release(versao: str) -> bool:
+    """True se a versão é pré-release (ex.: 2.8.0-beta.1)."""
+    parsed = parse_versao(versao)
+    return parsed is not None and parsed[4] == 0
 
 
 def comparar_versoes(a: str, b: str) -> int | None:
@@ -107,7 +152,7 @@ def validar_snapshot(dados: dict) -> list[str]:
     extras = set(dados) - CAMPOS_TOPO
     if extras:
         problemas.append(f"campo extra no snapshot: {sorted(extras)}")
-    for chave in ("versao", "gerado_em", "validade_ate", "fonte_nome", "fonte_data"):
+    for chave in ("versao", "gerado_em", "validade_ate", "fonte_nome", "fonte_data", "fonte_tipo"):
         if not dados.get(chave):
             problemas.append(f"{chave} ausente")
         elif _texto_instrucao(dados.get(chave)):
@@ -117,6 +162,17 @@ def validar_snapshot(dados: dict) -> list[str]:
             date.fromisoformat(str(dados.get(chave)))
         except ValueError:
             problemas.append(f"{chave} não é data ISO: {dados.get(chave)!r}")
+    # Fonte honesta: "primaria" exige URL https da divulgação oficial;
+    # sem URL primária o rótulo tem de ser rebaixado (ex.: "secundaria").
+    if dados.get("fonte_tipo") not in {"primaria", "secundaria"}:
+        problemas.append("fonte_tipo deve ser primaria ou secundaria")
+    fonte_url = dados.get("fonte_url")
+    if dados.get("fonte_tipo") == "primaria" and not (
+        isinstance(fonte_url, str) and fonte_url.startswith("https://")
+    ):
+        problemas.append("fonte primaria sem fonte_url https")
+    if fonte_url is not None and not (isinstance(fonte_url, str) and fonte_url.startswith("https://")):
+        problemas.append("fonte_url deve ser https ou null")
     if dados.get("gerado_em") and dados.get("validade_ate"):
         try:
             if date.fromisoformat(dados["validade_ate"]) < date.fromisoformat(dados["gerado_em"]):
@@ -180,6 +236,11 @@ def validar_snapshot(dados: dict) -> list[str]:
             problemas.append(f"release com versão inválida: {release.get('versao')!r}")
         if _texto_instrucao(release.get("resumo")):
             problemas.append("texto-instrução proibido em release.resumo")
+        url_release = release.get("url")
+        if url_release is not None and not (
+            isinstance(url_release, str) and url_release.startswith("https://")
+        ):
+            problemas.append("release.url deve ser https ou null")
     # Invariante da fonte registrada: dezembro/2026 do MCP.
     por_nome = {normalizar_nome(str(s.get("nome", ""))): s for s in servidores if isinstance(s, dict)}
     git = por_nome.get("mcp-server-git", {})
@@ -294,6 +355,19 @@ def veredito(registro: dict | None, versao_instalada: str | None) -> dict:
                 f"({registro['tipo_falha']}). Atualize para {recomendada} antes de usar."
             ),
         }
+    if eh_pre_release(versao_instalada):
+        # Pré-release nunca recebe selo de segura, mesmo acima da
+        # recomendada: não é a release corrigida publicada.
+        return {
+            **base,
+            "veredito": "pre_release_nao_segura",
+            "selo_versao_segura": False,
+            "explicacao": (
+                f"Instalada {versao_instalada} é pré-release, não a release corrigida "
+                f"{corrigida} nem a recomendada {recomendada}. Instale a release publicada "
+                f"{recomendada} (ou acima, sem sufixo de pré-release)."
+            ),
+        }
     if recomendada and (comparar_versoes(versao_instalada, recomendada) or 0) < 0:
         return {
             **base,
@@ -314,17 +388,70 @@ def veredito(registro: dict | None, versao_instalada: str | None) -> dict:
     }
 
 
+def _parece_segredo(valor: str) -> bool:
+    """JWT, base64 ou token longo/misto — mesmo com ., +, / e =."""
+    if _JWT_RE.match(valor):
+        return True
+    if _PACOTE_VERSAO_RE.match(valor):
+        return False  # nome@versão / nome==versão não é segredo
+    if _PACOTE_PURO_RE.match(valor) and len(valor) < 40 and any(c in valor for c in "-/@"):
+        return False  # nome de pacote não é segredo
+    return bool(
+        _VALOR_SUSPEITO_RE.match(valor)
+        and any(c.isalpha() for c in valor)
+        and (
+            any(c.isdigit() for c in valor)
+            or any(c in valor for c in "+/=.")
+            or (len(valor) >= 24 and any(c.isupper() for c in valor) and any(c.islower() for c in valor))
+        )
+    )
+
+
 def _redigir_argumento(arg: str) -> str:
-    """Argumento seguro para ecoar: segredo nunca volta na resposta."""
+    """Argumento seguro para ecoar: segredo/caminho nunca volta."""
+    if _CAMINHO_RE.search(arg):
+        return "[redigido]"
     if "=" in arg:
-        chave, _, _valor = arg.partition("=")
-        if _SEGREDO_RE.search(chave):
+        chave, _, valor = arg.partition("=")
+        if _SEGREDO_RE.search(chave) or _parece_segredo(valor) or _CAMINHO_RE.search(valor):
             return f"{chave}=[redigido]"
+    if re.match(r"(?i)^bearer\s+\S", arg):
+        return "Bearer [redigido]"
     if _SEGREDO_RE.search(arg) and not arg.startswith("-"):
         return "[redigido]"
-    if _VALOR_SUSPEITO_RE.match(arg) and any(c.isdigit() for c in arg) and any(c.isalpha() for c in arg):
+    if _parece_segredo(arg):
         return "[redigido]"
     return arg[:120]
+
+
+def _redigir_argumentos(args: list) -> list[str]:
+    """Redação com contexto: valor após flag de segredo é sempre
+    redigido, mesmo curto ou só com letras (--token <valor>)."""
+    saida: list[str] = []
+    redigir_proximo = False
+    for arg in args:
+        if not isinstance(arg, str):
+            continue
+        if redigir_proximo:
+            saida.append("[redigido]")
+            redigir_proximo = False
+            continue
+        saida.append(_redigir_argumento(arg))
+        # Flag de segredo sem "=" consome o próximo argumento como valor.
+        if arg.lower() == "bearer" or (
+            "=" not in arg and arg.startswith("-") and _SEGREDO_RE.search(arg.lstrip("-"))
+        ):
+            redigir_proximo = True
+    return saida[:20]
+
+
+def _nome_comando(comando: object) -> str | None:
+    """Só o nome do executável, POSIX ou Windows — nunca o caminho
+    (que pode conter o nome do usuário: C:\\Users\\<nome>\\...)."""
+    if not isinstance(comando, str) or not comando.strip():
+        return None
+    nome = re.split(r"[/\\]", comando.strip())[-1]
+    return nome[:60] if nome and not _parece_segredo(nome) else None
 
 
 def _extrair_pacote_versao(entrada: dict) -> tuple[str | None, str | None]:
@@ -384,8 +511,8 @@ def conferir_config(store: SnapshotStore, config_json: str) -> dict:
             "nome_config": str(chave)[:120],
             "pacote": pacote,
             "versao_instalada": versao_fixada,
-            "comando": Path(str(comando)).name[:60] if isinstance(comando, str) else None,
-            "argumentos_redigidos": [_redigir_argumento(a) for a in entrada.get("args", []) if isinstance(a, str)][:20]
+            "comando": _nome_comando(comando),
+            "argumentos_redigidos": _redigir_argumentos(entrada.get("args", []))
             if isinstance(entrada.get("args"), list)
             else [],
             "variaveis_ambiente": sorted(str(k)[:60] for k in env)[:30] if isinstance(env, dict) else [],
@@ -400,7 +527,11 @@ def conferir_config(store: SnapshotStore, config_json: str) -> dict:
         "total": len(linhas),
         "seguras": sum(1 for linha in linhas if linha.get("selo_versao_segura")),
         "vulneraveis": sum(1 for linha in linhas if linha.get("veredito") == "vulneravel"),
-        "atualizar": sum(1 for linha in linhas if linha.get("veredito") == "corrigida_mas_atualizar"),
+        "atualizar": sum(
+            1
+            for linha in linhas
+            if linha.get("veredito") in {"corrigida_mas_atualizar", "pre_release_nao_segura"}
+        ),
         "desconhecidos": sum(1 for linha in linhas if linha.get("veredito") in {"desconhecido", "entrada_invalida"}),
         "sem_versao_identificada": sum(
             1 for linha in linhas if linha.get("veredito") == "versao_instalada_nao_identificada"

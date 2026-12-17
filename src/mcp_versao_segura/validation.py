@@ -40,7 +40,7 @@ def _versao_valida(v: object) -> str:
     if not isinstance(v, str):
         raise ValueError("versão deve ser texto (ex.: 2.7.0)")
     versao = v.strip()
-    if not _VERSAO_RE.match(versao):
+    if len(versao) > 64 or not _VERSAO_RE.match(versao):
         raise ValueError("versão fora do formato esperado (ex.: 2.7.0)")
     return versao.lstrip("v")
 

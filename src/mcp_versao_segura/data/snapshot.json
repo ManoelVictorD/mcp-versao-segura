@@ -1,0 +1,77 @@
+{
+  "advisories": [
+    {
+      "data": "2026-12-03",
+      "explicacao_simples": "O servidor entregava a chave de API do operador a quem chamasse o endpoint com um header controlado pelo atacante: quem soubesse chamar, levava a chave.",
+      "id": "CVE-2026-143959",
+      "observacao": "A fonte registra o advisory de 03/12/2026 e o identificador, mas não nomeia o servidor nem a versão corrigida. Esta base não inventa nenhum dos dois: trate como alerta de padrão de falha e confira o advisory na fonte oficial antes de confiar em servidor MCP com chave de API.",
+      "servidor": "não nomeado na fonte",
+      "severidade": "não informada na fonte",
+      "tipo_falha": "vazamento de chave de API do operador",
+      "versao_corrigida": null
+    },
+    {
+      "data": "2026-12-15",
+      "explicacao_simples": "Não é uma versão com bug: é um pacote feito para comprometer a máquina de quem instala como complemento do agente. Não existe versão segura dele — a proteção é não instalar pacote MCP de origem não verificada.",
+      "id": "MAL-2026-21794",
+      "observacao": "Sinalizado em 15/12/2026 como comprometimento total da máquina. A fonte não informa o nome do pacote; esta base não inventa nome nem versão.",
+      "servidor": "pacote MCP malicioso (nome não informado na fonte)",
+      "severidade": "comprometimento total da máquina (registro da fonte)",
+      "tipo_falha": "pacote malicioso distribuído como complemento de agente de codificação",
+      "versao_corrigida": null
+    }
+  ],
+  "fonte_data": "2026-12-17",
+  "fonte_nome": "Releases oficiais v2.7.0 (05/12/2026) e v2.8.0 (11/12/2026) do projeto MCP (modelcontextprotocol/servers), conferidas na fonte primária em 17/12/2026; CVE-2026-143959 e MAL-2026-21794 seguem só do registro de 15/12/2026, sem servidor/versão nomeados — não inventados",
+  "fonte_tipo": "primaria",
+  "fonte_url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0",
+  "gerado_em": "2026-12-17",
+  "releases": [
+    {
+      "data": "2026-12-05",
+      "resumo": "Release do projeto MCP que corrigiu 32 advisories, 5 críticos todos no mcp-server-git, incluindo execução de comando via configuração do repositório.",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0",
+      "versao": "2.7.0"
+    },
+    {
+      "data": "2026-12-11",
+      "resumo": "Release que completou correções que a v2.7.0 deixou abertas. É a versão recomendada nesta base.",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0",
+      "versao": "2.8.0"
+    }
+  ],
+  "servidores": [
+    {
+      "advisory_ids": [],
+      "aliases": [
+        "mcp_server_git",
+        "git"
+      ],
+      "explicacao_simples": "Um repositório malicioso podia fazer o servidor de git executar comandos na sua máquina só pela configuração dele. Os 5 advisories críticos da release de 05/12/2026 eram todos deste servidor.",
+      "fonte_data": "2026-12-05",
+      "nome": "mcp-server-git",
+      "observacao": "A v2.7.0 do projeto MCP (05/12/2026) corrigiu 32 advisories, 5 críticos todos no mcp-server-git; a v2.8.0 (11/12/2026) completou correções que a anterior deixou abertas — por isso a versão recomendada é a 2.8.0, não só a 2.7.0. As versões são as das releases do projeto MCP registradas na fonte.",
+      "severidade": "crítica",
+      "tipo_falha": "execução de comando via configuração do repositório",
+      "versao_corrigida": "2.7.0",
+      "versao_recomendada": "2.8.0"
+    },
+    {
+      "advisory_ids": [],
+      "aliases": [
+        "mcp",
+        "model-context-protocol"
+      ],
+      "explicacao_simples": "Em dezembro de 2026 o próprio projeto MCP corrigiu 32 falhas de segurança de uma vez, e precisou de uma segunda release seis dias depois para completar o que ficou aberto. Servidor MCP desatualizado roda com as suas credenciais: é a máquina inteira em risco, não um bug isolado.",
+      "fonte_data": "2026-12-05",
+      "nome": "projeto MCP",
+      "observacao": "v2.7.0 em 05/12/2026 corrigiu 32 advisories (5 críticos, todos no mcp-server-git); v2.8.0 em 11/12/2026 completou as correções abertas. Quem está abaixo da 2.7.0 está antes da correção; quem está na 2.7.0 deve subir para a 2.8.0.",
+      "severidade": "mista (5 críticos entre 32 advisories)",
+      "tipo_falha": "32 advisories corrigidos numa única release",
+      "versao_corrigida": "2.7.0",
+      "versao_recomendada": "2.8.0"
+    }
+  ],
+  "validade_ate": "2027-01-16",
+  "versao": "2026.12.17"
+}

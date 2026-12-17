@@ -43,6 +43,11 @@ mcp-versao-segura = "mcp_versao_segura.__main__:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+# A base viaja no pacote instalado (wheel/sdist): sem isto a primeira
+# tool quebra fora do layout do repo (auditoria 17/12, achado 1.3).
+[tool.setuptools.package-data]
+mcp_versao_segura = ["data/*.json"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]

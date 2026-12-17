@@ -47,7 +47,7 @@ Configuração típica de cliente MCP:
 
 ## Base versionada
 
-`data/snapshot.json` (versão `2026.12.17`, válida até `2027-01-16`) é a única fonte; a demo do Pages serve a mesma base (`docs/data/snapshot.json`, sincronia verificada no CI). Fonte registrada: análise de mercado de 15/12/2026 (§14.1 itens 7 e 8 e §14.3), aprovada pelo Manoel em 15/12/2026 às 12:06. Nenhum advisory, servidor ou versão além do registrado foi inventado. Para atualizar: edite a base só com fato de fonte verificável, rode `scripts/update_snapshot.py`, `scripts/check_data.py`, `scripts/check_frescor.py` e `scripts/sync_demo_data.py`.
+`data/snapshot.json` (versão `2026.12.17`, válida até `2027-01-16`) é a única fonte; a demo do Pages serve a mesma base (`docs/data/snapshot.json`, sincronia verificada no CI). Fonte primária: releases oficiais v2.7.0 e v2.8.0 do projeto MCP (modelcontextprotocol/servers), conferidas em 17/12/2026 — URLs em `fonte_url`/`releases[].url` da base e em cada resposta (`fonte_tipo: primaria`). `CVE-2026-143959` e `MAL-2026-21794` seguem só do registro de 15/12/2026, sem servidor/versão nomeados. A base também viaja dentro do pacote instalado (package-data `mcp_versao_segura/data/snapshot.json`, sincronizada com `data/` no CI), e pré-release (ex.: `2.8.0-beta.1`) nunca recebe selo de versão segura. Nenhum advisory, servidor ou versão além do registrado foi inventado. Para atualizar: edite a base só com fato de fonte verificável, rode `scripts/update_snapshot.py`, `scripts/check_data.py`, `scripts/check_frescor.py` e `scripts/sync_demo_data.py`.
 
 ## Segurança (baseline)
 

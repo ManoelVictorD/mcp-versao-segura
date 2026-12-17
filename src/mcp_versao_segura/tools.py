@@ -35,6 +35,8 @@ def _fonte() -> dict:
     return {
         "fonte_nome": dados["fonte_nome"],
         "fonte_data": dados["fonte_data"],
+        "fonte_url": dados.get("fonte_url"),
+        "fonte_tipo": dados.get("fonte_tipo"),
         "validade_ate": dados["validade_ate"],
         "base_vencida": get_store().vencida(),
     }

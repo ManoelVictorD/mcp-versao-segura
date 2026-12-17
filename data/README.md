@@ -6,8 +6,14 @@
   registrados; releases do projeto MCP. Fonte e data no próprio arquivo.
 - `snapshot.meta.json` — metadados da versão (totais, validade, fontes,
   invariante, diff).
-- A demo do Pages serve cópia idêntica em `docs/data/snapshot.json`
-  (`scripts/sync_demo_data.py`, conferido no CI).
+- A demo do Pages serve cópia idêntica em `docs/data/snapshot.json` e o
+  pacote instalado carrega `src/mcp_versao_segura/data/snapshot.json`
+  (package-data); as três cópias são conferidas idênticas por
+  `scripts/sync_demo_data.py --check` no CI.
+- Fonte primária das releases: URLs oficiais v2.7.0/v2.8.0 do projeto
+  MCP em `fonte_url` e `releases[].url` (`fonte_tipo: primaria` exige
+  URL https em `validar_snapshot`); os dois advisories sem servidor
+  nomeado seguem só do registro de 15/12/2026, declarados.
 
 ## Invariante
 
