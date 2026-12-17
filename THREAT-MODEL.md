@@ -23,7 +23,7 @@ Servidor MCP local, somente leitura, sem rede, sem shell, sem persistência. A s
 
 ## Canário (A49)
 
-- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/traffic/bpdta9rbfnb2a27bcpdmakkr0/contact.php —
+- **Canary token (A49) plantado em 17/12/2026:** https://bpdta9rbfnb2a27bcpdmakkr0.canarytokens.com/ —
   tripwire de detecção (web bug, memo conforme o repositório); se
   alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
   acessada por nós; a trava `canary-trava` confere a presença aqui e
