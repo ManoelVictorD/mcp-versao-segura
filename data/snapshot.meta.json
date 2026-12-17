@@ -1,0 +1,18 @@
+{
+  "diff": {
+    "anterior": null,
+    "notas": "Versão inicial (17/12/2026), só a partir da análise aprovada; nenhuma versão corrigida inventada para CVE-2026-143959 nem para MAL-2026-21794."
+  },
+  "fontes": [
+    {
+      "data": "2026-12-15",
+      "nome": "Análise de mercado de 15/12/2026 (§14.1 itens 7 e 8 e §14.3), aprovada pelo Manoel em 15/12/2026 às 12:06"
+    }
+  ],
+  "invariante": "nenhum advisory, servidor ou versão além do registrado na fonte; o que a fonte não informa fica null e declarado",
+  "total_advisories": 2,
+  "total_releases": 2,
+  "total_servidores": 2,
+  "validade_ate": "2027-01-16",
+  "versao": "2026.12.17"
+}

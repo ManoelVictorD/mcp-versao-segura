@@ -1,0 +1,35 @@
+{
+  "ids": [
+    "num-validade",
+    "inspecao",
+    "form-inspecao",
+    "campo-nome",
+    "campo-versao",
+    "btn-inspecionar",
+    "resultado",
+    "tabela",
+    "corpo-tabela",
+    "estado-tabela",
+    "config",
+    "campo-config",
+    "btn-conferir",
+    "btn-exemplo",
+    "resultado-config",
+    "advisories",
+    "grade-advisories",
+    "ferramentas",
+    "grade-ferramentas",
+    "rodape-fonte"
+  ],
+  "titulos": [
+    "1",
+    "2",
+    "3",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+  ],
+  "h1": 1
+}

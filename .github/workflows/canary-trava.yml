@@ -1,0 +1,34 @@
+# Trava do canário A49 — falha se a URL https do canary token não constar
+# no README e no THREAT-MODEL (verificação por leitura dos arquivos, nunca
+# acessando a URL do canário). Trava ESTRITA: ressalva/menção NÃO passa;
+# sem URL plantada nos dois arquivos, o job reprova.
+name: Canary trava (A49)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary-trava:
+    name: Canário A49 presente (README + THREAT-MODEL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Conferir canário no README e no THREAT-MODEL (sem acessar a URL)
+        run: |
+          for arquivo in README.md THREAT-MODEL.md; do
+            if ! grep -qE 'https://[a-z0-9]+\.canarytokens\.com/' "$arquivo"; then
+              echo "ERRO A49: URL https do canário ausente em $arquivo"
+              exit 1
+            fi
+          done
+          echo "A49 OK: canário presente no README e no THREAT-MODEL (URL não acessada)"

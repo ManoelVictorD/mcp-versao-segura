@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-versao-segura — Ficha de inspeção: instalado × seguro</title>
+<meta name="description" content="Qual versão de servidor MCP já está corrigida: dezembro de 2026 trouxe 32 advisories corrigidos na v2.7.0 (5 críticos no mcp-server-git) e a v2.8.0 recomendada. Confira instalado × seguro e a configuração do agente, só no seu navegador.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-inner">
+    <div class="marca">
+      <span class="marca-selo" aria-hidden="true">✓</span>
+      <div>
+        <h1>mcp-versao-segura</h1>
+        <p class="subtitulo">Ficha de inspeção · instalado × seguro</p>
+      </div>
+    </div>
+    <nav class="acoes" aria-label="Ações">
+      <a class="botao botao-claro" href="https://github.com/ManoelVictorD/mcp-versao-segura">Ver no GitHub</a>
+      <a class="botao botao-ambar" href="#inspecao">Inspecionar agora</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker">Servidor MCP · Python · advisories com fonte e validade</p>
+      <h2>Seu agente instala servidor MCP sem saber qual versão é segura?</h2>
+      <p class="hero-desc">Em dezembro de 2026 o projeto MCP corrigiu <strong>32 advisories numa release</strong> — 5 críticos, todos no <strong>mcp-server-git</strong>, incluindo execução de comando via configuração do repositório — e precisou da <strong>v2.8.0</strong> para completar o que ficou aberto. Servidor MCP roda com as suas credenciais: versão errada é a máquina inteira em risco.</p>
+      <dl class="numeros">
+        <div><dt>advisories corrigidos</dt><dd>32</dd></div>
+        <div><dt>críticos (git)</dt><dd>5</dd></div>
+        <div><dt>versão recomendada</dt><dd>2.8.0</dd></div>
+        <div><dt>validade da base</dt><dd id="num-validade">—</dd></div>
+      </dl>
+    </div>
+    <div class="ficha" aria-label="Resumo da inspeção">
+      <h3>Carimbo da ficha</h3>
+      <ul>
+        <li><strong>v2.7.0 · 05/12/2026.</strong> Corrigiu os 32 advisories.</li>
+        <li><strong>v2.8.0 · 11/12/2026.</strong> Completou as correções — é a recomendada.</li>
+        <li><strong>Fora da base ≠ seguro.</strong> Ausência nunca vira selo.</li>
+      </ul>
+      <p class="selo-grande"><span aria-hidden="true">✓</span> versão segura = 2.8.0 ou acima</p>
+    </div>
+  </section>
+
+  <section class="secao" id="inspecao">
+    <h2>Inspeção rápida</h2>
+    <p class="secao-desc">Informe o servidor e a versão instalada. A resposta vem da mesma base versionada do servidor MCP, com fonte e validade.</p>
+    <form class="painel" id="form-inspecao">
+      <label>Nome do servidor
+        <input id="campo-nome" name="nome" type="text" value="mcp-server-git" maxlength="120" autocomplete="off" required>
+      </label>
+      <label>Versão instalada
+        <input id="campo-versao" name="versao" type="text" value="2.6.0" maxlength="30" autocomplete="off" required>
+      </label>
+      <button class="botao botao-ambar" id="btn-inspecionar" type="submit">Inspecionar</button>
+    </form>
+    <div class="resultado" id="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="secao" id="tabela">
+    <h2>Instalado × seguro</h2>
+    <p class="secao-desc">A tabela da base: o que foi corrigido, o que é recomendado e o que a falha fazia, em linguagem simples.</p>
+    <div class="tabela-wrap">
+      <table>
+        <caption>Servidores da base versionada e suas versões seguras</caption>
+        <thead>
+          <tr><th scope="col">Servidor</th><th scope="col">Corrigida</th><th scope="col">Recomendada</th><th scope="col">Severidade</th><th scope="col">A falha, sem jargão</th></tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </div>
+    <p class="estado" id="estado-tabela">carregando a base…</p>
+  </section>
+
+  <section class="secao" id="config">
+    <h2>Conferência da configuração do agente</h2>
+    <p class="secao-desc">Cole o JSON com <code>mcpServers</code>. A conferência roda <strong>só no seu navegador</strong>: nada é enviado, nenhum comando é executado e valor de chave nunca é exibido — só o nome das variáveis.</p>
+    <label class="rotulo-config" for="campo-config">Configuração (JSON)</label>
+    <textarea id="campo-config" rows="9" spellcheck="false"></textarea>
+    <div class="acoes-config">
+      <button class="botao botao-ambar" id="btn-conferir" type="button">Conferir configuração</button>
+      <button class="botao botao-claro" id="btn-exemplo" type="button">Usar exemplo</button>
+    </div>
+    <div class="resultado" id="resultado-config" aria-live="polite"></div>
+  </section>
+
+  <section class="secao" id="advisories">
+    <h2>Advisories registrados</h2>
+    <p class="secao-desc">O que a fonte não informa, a ficha declara — versão corrigida nunca é inventada.</p>
+    <div class="grade-advisories" id="grade-advisories"></div>
+  </section>
+
+  <section class="secao" id="ferramentas">
+    <h2>Ferramentas MCP</h2>
+    <p class="secao-desc">Seis tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
+    <div class="grade-ferramentas" id="grade-ferramentas"></div>
+  </section>
+</main>
+<footer>
+  <p id="rodape-fonte">Base versionada carregando…</p>
+  <p>MIT © Manoel Victor Duarte · <a href="https://github.com/ManoelVictorD/mcp-versao-segura">github.com/ManoelVictorD/mcp-versao-segura</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

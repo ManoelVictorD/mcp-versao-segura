@@ -1,0 +1,8 @@
+# CODEOWNERS — quem revisa o quê (baseline A34/A70).
+* @ManoelVictorD
+.github/workflows/ @ManoelVictorD
+data/ @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD

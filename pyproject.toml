@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=69,<100"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-versao-segura"
+version = "1.0.0"
+description = "Servidor MCP de versão segura: qual versão de servidor MCP já está corrigida (dezembro de 2026: 32 advisories na v2.7.0, 5 críticos no mcp-server-git; v2.8.0 recomendada), severidade e tipo de falha em linguagem simples, conferência em lote da configuração do agente só local e redigida, fonte, data e validade em cada resposta."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["mcp", "model-context-protocol", "advisory", "cve", "seguranca", "agentes-ia", "brasil"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "mcp==2.3.0",
+  "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "pytest-cov==7.1.0",
+  "coverage==7.18.0",
+  "ruff==0.17.7",
+  "bandit==1.9.4",
+  "pip-audit==2.10.1",
+  "hypothesis==6.170.44",
+  "atheris==3.1.0",
+  "playwright==1.57.0",
+  "pillow==13.0.0",
+]
+
+[project.scripts]
+mcp-versao-segura = "mcp_versao_segura.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S"]
+ignore = ["S101", "S110"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "fuzz"]
+skips = ["B101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+
+# Coverage com threshold (nascimento, piso A81): medido 89,96% em
+# 17/12/2026; fail_under 89 é ratchet logo abaixo; meta >= 90.
+[tool.coverage.run]
+source = ["src/mcp_versao_segura"]
+
+[tool.coverage.report]
+fail_under = 89
+show_missing = true
