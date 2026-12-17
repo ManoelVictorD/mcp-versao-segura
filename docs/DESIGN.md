@@ -33,7 +33,7 @@ levemente torto, como carimbo de verdade. Nunca a paleta Armadaine
   falha em linguagem simples; rolagem horizontal contida no mobile.
 - **Vereditos**: segura (verde), vulnerável (alerta), atualizar e
   desconhecido (âmbar) — sempre com título e explicação.
-- **Estados**: carregando (base), vazio (config não colada), erro
+- **Estados**: carregando (skeleton da ficha com aria-busy, sem salto de layout), vazio (config não colada, com próxima ação), erro
   (JSON inválido/base não carregou, com recuperação), sucesso (resumo
   da conferência), foco de teclado visível, `prefers-reduced-motion`.
 - **Dados extremos**: nome/versão longos quebram sem estourar

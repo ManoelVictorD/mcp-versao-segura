@@ -1,0 +1,20 @@
+# Auditoria especializada — AUD-01 a AUD-09 (baseline A98–A106)
+
+Re-verificação na auditoria recorrente mecânica de 17/12/2026 sobre o
+HEAD base `5bd0daa` e o commit desta correção (canário A49 plantado,
+estado carregando com skeleton aria-busy). Os vereditos de nascimento
+estavam na matriz de testes; aqui ficam no artefato próprio, com a
+evidência conferida contra o estado atual (axe, regressão visual e
+console re-rodados em 17/12/2026).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Folha de contato textual do lote: cnh-no-prazo = placa verde sobre asfalto; consignado-vivo = petróleo+coral com termômetro; frio-que-prova = gelo com gráfico contínuo; pix-automatico-pronto = menta+uva com calendário; matricula-prazo-api = caderno pautado com carimbo. Aqui é ficha de inspeção em terminal marrom-café, âmbar queimado e selo verde circular torto — diferenciação estrutural, não só paleta; paleta Armadaine ausente por teste |
+| AUD-02 Layout visual | PASSA | Screenshots desktop 1440×900, tablet 768×1024 e mobile 390×844 olhados, baselines versionadas em `tests/visual-baselines/`; rubrica: zero sobreposição, zero corte, zero overflow, diff visual 0,0000% local contra a baseline |
+| AUD-03 UX/navegação | PASSA | Tarefa principal (inspecionar servidor + conferir configuração) executada nos 3 viewports pelo console-check; estados carregando (skeleton aria-busy), vazio (config não colada, com próxima ação), erro com recuperação e sucesso nomeados |
+| AUD-04 Acessibilidade/performance | PASSA | Axe-core 0 violações critical/serious; performance budget medido 23.740 bytes (teto 26.190, ratchet +15%); foco visível e prefers-reduced-motion |
+| AUD-05 Front-end | PASSA | Sem innerHTML (teste trava), console zero nos 3 viewports, UI abaixo de 500 linhas por arquivo, texto do usuário só por textContent e dados extremos (nome/versão longos, lista limitada a 100) testados |
+| AUD-06 Back-end | PASSA | Validação Pydantic extra=forbid em cada tool, conferência de configuração só local e redigida (env só pelo nome, segredo nunca volta), rate limit, teto de 64 KB, nenhuma tool executa comando ou acessa URL; testes adversariais verdes |
+| AUD-07 Full-stack | PASSA | E2E MCP real stdio + Streamable HTTP em localhost, demo sobre a mesma base versionada com sincronia verificada no CI, frescor com validade e teste de base vencida |
+| AUD-08 Arsenal/referências | PASSA | Referência→decisão→evidência: ficha de inspeção/carimbo → selo de versão segura e tabela instalado×seguro (`docs/DESIGN.md`); advisories MCP de dez/2026 → base com fonte/data/validade sem versão inventada; template de nascimento → piso completo (`docs/MATRIZ-TESTES.md`) |
+| AUD-09 Cético independente | PASSA | Refutação tentada: base adulterada, segredo ecoado, URI com userinfo e nome-instrução barrados nos testes; CVE sem versão corrigida fica null declarado, nunca inventado; canário A49 plantado em 17/12/2026 por leitura de arquivo, URL nunca acessada |

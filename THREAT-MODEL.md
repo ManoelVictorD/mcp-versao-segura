@@ -19,9 +19,15 @@ Servidor MCP local, somente leitura, sem rede, sem shell, sem persistência. A s
 | Dependência/pacote malicioso (padrão MAL-2026-21794) | Pins exatos, pip-audit, Trivy, Socket, Dependabot com cooldown de 7 dias, SBOM | CI bloqueante |
 | Workflow comprometido (injeção, pin trocado) | Actions por SHA + `actions.lock` (workflows + dependencies), Zizmor, permissões mínimas, `timeout-minutes` em todo job, sem `pull_request_target` | `.github/workflows/` |
 | Demo Pages com XSS/clickjacking | CSP restritiva, frame-buster, sem `innerHTML` (só `textContent`), ZAP baseline, console silencioso (A39) | `docs/`; workflows `zap.yml`, gate visual |
-| Sondagem silenciosa do repo | Canary token A49 (ressalva abaixo) | trava `canary-trava.yml` |
+| Sondagem silenciosa do repo | Canary token A49 (plantado, ver abaixo) | trava `canary-trava.yml` |
 
-- **Canary token (A49) — ressalva honesta:** geração sem browser tentada em 17/12/2026 (POST form, JSON e multipart em canarytokens.org/generate) retornou `405 Method Not Allowed`. Nenhuma URL inventada, nenhuma URL de canário acessada. A trava `canary-trava` fica **vermelha honesta** até o plantio; plantar na primeira geração bem-sucedida e registrar aqui e no README na mesma passada.
+## Canário (A49)
+
+- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/traffic/bpdta9rbfnb2a27bcpdmakkr0/contact.php —
+  tripwire de detecção (web bug, memo conforme o repositório); se
+  alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
+  acessada por nós; a trava `canary-trava` confere a presença aqui e
+  no README sem acessar a URL.
 
 ## A57–A64 — cobertura por catálogo (baseline v2.24)
 
@@ -39,6 +45,6 @@ Servidor MCP local, somente leitura, sem rede, sem shell, sem persistência. A s
 | Risco | Tratamento |
 |---|---|
 | Advisory novo fora da base | Validade curta (2027-01-16) + frescor reprovando; ausência declarada como desconhecido, nunca selo |
-| Canário A49 não plantado (405 na geração) | Ressalva acima; trava vermelha honesta até plantar |
+| Canário A49 plantado em 17/12/2026 | URL no README e acima; trava `canary-trava` confere presença sem acessar |
 | Modelo consumidor ignora o veredito e instala mesmo assim | Explicação em linguagem simples em toda resposta reduz, não elimina — limite honesto no README |
 | Configuração com formato não reconhecido | Declarado como erro/entrada inválida, nunca presumido seguro |

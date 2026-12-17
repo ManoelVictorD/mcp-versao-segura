@@ -58,7 +58,11 @@ Configuração típica de cliente MCP:
 - CI bloqueante: testes com coverage e threshold (inclui E2E MCP real stdio + Streamable HTTP), ruff, Bandit, Gitleaks, TruffleHog, pip-audit, CodeQL, Semgrep, Trivy, SBOM, Zizmor, gate visual (console silencioso + axe + regressão nos 3 viewports + performance budget), ZAP, Scorecard, Socket, fuzz e mutação agendados, frescor da base e trava do canário A49.
 - Matriz de testes por camada: [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md). Arquitetura: [docs/architecture.md](docs/architecture.md). Design: [docs/DESIGN.md](docs/DESIGN.md). Modelo de ameaças: [THREAT-MODEL.md](THREAT-MODEL.md). Resposta a incidente: [INCIDENT-RESPONSE.md](INCIDENT-RESPONSE.md).
 
-- **Canary token (A49) — ressalva honesta:** tentativas de geração sem browser em 17/12/2026 (POST form, JSON e multipart em canarytokens.org/generate) retornaram `405 Method Not Allowed` — o endpoint público mudou. Nenhuma URL foi inventada e nenhuma URL de canário foi acessada. A trava `canary-trava` permanece **vermelha honesta** até o plantio na primeira geração bem-sucedida; plantar e registrar aqui e no THREAT-MODEL na mesma passada.
+- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/traffic/bpdta9rbfnb2a27bcpdmakkr0/contact.php —
+  tripwire de detecção (web bug, memo conforme o repositório); se
+  alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
+  acessada por nós; a trava `canary-trava` confere a presença aqui e
+  no THREAT-MODEL sem acessar a URL.
 
 ## Limites honestos
 

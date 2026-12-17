@@ -70,6 +70,8 @@ def test_estados_e_dados_extremos_na_demo():
     for estado in ("carregando", "vazio", "erro", "sucesso"):
         assert estado in app, estado
     assert 'aria-live="polite"' in html
+    assert 'data-estado="carregando"' in html and 'aria-busy="true"' in html
+    assert "skeleton-ficha" in html and 'setAttribute("aria-busy", "false")' in app
     assert "prefers-reduced-motion" in (RAIZ / "docs/styles.css").read_text(encoding="utf-8")
 
 

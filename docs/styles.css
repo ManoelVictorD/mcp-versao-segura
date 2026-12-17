@@ -157,3 +157,11 @@ footer {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* Estados (A95): carregando com skeleton da ficha (sem salto de
+   layout), vazio/erro com próxima ação. */
+.estado-carregando{color:var(--papel-suave)}
+.skeleton{border-radius:8px;background:var(--cafe-800)}
+.skeleton-ficha{height:6rem;margin-bottom:10px;animation:skeleton-pulso 1.2s ease-in-out infinite alternate}
+@keyframes skeleton-pulso{from{opacity:.45}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.skeleton-ficha{animation:none}}

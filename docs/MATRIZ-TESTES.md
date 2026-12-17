@@ -63,4 +63,4 @@ superfície inexistente — nunca por improbabilidade, custo ou conveniência.
 | AUD-06 Back-end | PASSA | validação M1, redação de segredo, rate limit e adversários testados |
 | AUD-07 Full-stack | PASSA | E2E MCP real stdio + Streamable HTTP; demo sobre a mesma base sincronizada |
 | AUD-08 Arsenal/referências | PASSA | modelo piso-2027-mcp replicado no nível (CI, trava, matriz) com identidade e domínio próprios, resíduo zero conferido por grep |
-| AUD-09 Cético independente | PASSA com ressalva | tentou desprovar: base adulterada, segredo ecoado, URI com userinfo, nome-instrução — tudo barrado; ressalva única: canário A49 não plantado (405), trava vermelha honesta |
+| AUD-09 Cético independente | PASSA | tentou desprovar: base adulterada, segredo ecoado, URI com userinfo, nome-instrução — tudo barrado; canário A49 plantado em 17/12/2026 (auditoria recorrente), sem ressalva; veredito completo em `docs/AUDITORIA-ESPECIALIZADA.md` |

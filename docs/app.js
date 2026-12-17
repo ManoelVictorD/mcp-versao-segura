@@ -94,6 +94,9 @@ function renderizar() {
   }));
   document.getElementById("estado-tabela").textContent =
     `sucesso: base ${base.versao} carregada · gerada em ${base.gerado_em} · válida até ${base.validade_ate}`;
+  const carregando = document.getElementById("carregando-base");
+  carregando.setAttribute("aria-busy", "false");
+  carregando.querySelector(".skeleton")?.remove();
   document.getElementById("grade-advisories").replaceChildren(...base.advisories.map((a) => {
     const cartao = el("article", "cartao");
     cartao.append(el("h3", "", a.id), el("p", "", a.explicacao_simples),
@@ -163,5 +166,8 @@ fetch("data/snapshot.json")
   .then((dados) => { base = dados; renderizar(); conferirConfig(); })
   .catch(() => {
     document.getElementById("estado-tabela").textContent = "erro: não foi possível carregar a base; recarregue a página.";
+    const carregando = document.getElementById("carregando-base");
+    carregando.setAttribute("aria-busy", "false");
+    carregando.querySelector(".skeleton")?.remove();
     estado(document.getElementById("resultado"), "erro", "A base não carregou. Recarregue a página; nenhum dado foi enviado.");
   });

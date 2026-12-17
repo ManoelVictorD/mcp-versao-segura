@@ -1,5 +1,9 @@
 # Changelog — mcp-versao-segura
 
+## 1.0.1 — 2026-12-17
+
+- Canário A49 plantado (README + THREAT-MODEL, URL nunca acessada); estado carregando com skeleton aria-busy; auditoria especializada AUD-01–09 em artefato próprio `docs/AUDITORIA-ESPECIALIZADA.md`.
+
 ## 1.0.0 — 2026-12-17
 
 - Nascimento no lote GitHub 17/12/2026 (MCP, painel row 3809, aprovado pelo Manoel em 15/12/2026 às 12:06).
