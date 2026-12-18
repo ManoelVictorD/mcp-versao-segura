@@ -24,6 +24,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -262,7 +265,7 @@ jobs:
         run: python scripts/visual_regression.py
       - name: Axe (acessibilidade, critical/serious reprova)
         run: |
-          npm ci --prefix tools-axe
+          npm ci --ignore-scripts --prefix tools-axe
           node scripts/axe-check.mjs
       - name: Performance budget da demo
         run: node scripts/perf-budget.mjs

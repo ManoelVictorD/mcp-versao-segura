@@ -1,0 +1,4 @@
+# file: /home/hatch/workspace/goals/seven-per-day-github-projects-program/hidden_files/aplicacao-especialistas-2026-12-18/work-grupo4/mcp-versao-segura/src/mcp_versao_segura/tools.py
+# hypothesis_version: 6.177.1
+
+['advisories', 'aviso', 'base_vencida', 'encontrado', 'erro', 'erro_config', 'fonte_data', 'fonte_nome', 'fonte_tipo', 'fonte_url', 'nome_consultado', 'releases', 'servidor', 'servidores', 'severidade', 'severidade_filtro', 'todas', 'tool', 'validade_ate', 'versao', 'versao_base', 'versao_instalada', 'versao_segura_listar']

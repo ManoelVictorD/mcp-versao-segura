@@ -165,3 +165,8 @@ footer {
 .skeleton-ficha{height:6rem;margin-bottom:10px;animation:skeleton-pulso 1.2s ease-in-out infinite alternate}
 @keyframes skeleton-pulso{from{opacity:.45}to{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.skeleton-ficha{animation:none}}
+/* data-elevacao-a11y (ESP-16) */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
