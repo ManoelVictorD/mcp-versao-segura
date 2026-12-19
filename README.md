@@ -4,6 +4,10 @@ Servidor [MCP](https://modelcontextprotocol.io) local e gratuito que responde, *
 
 **Demo:** https://manoelvictord.github.io/mcp-versao-segura/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Dezembro de 2026 foi o mês do MCP: a **v2.7.0 do projeto MCP (05/12/2026) corrigiu 32 advisories** — 5 críticos, todos no **mcp-server-git**, incluindo execução de comando via configuração do repositório — e a **v2.8.0 (11/12/2026)** completou correções que a anterior deixou abertas. Advisory de 03/12/2026 (CVE-2026-143959) mostrou servidor entregando a chave de API do operador a quem chamasse o endpoint com header controlado pelo atacante. Mesmo assim, o agente instala ou atualiza servidor MCP sem saber qual versão é segura — e servidor MCP comprometido roda com as credenciais do desenvolvedor: é a máquina inteira, não um bug isolado.
