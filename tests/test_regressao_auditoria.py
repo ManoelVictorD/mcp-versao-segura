@@ -55,7 +55,5 @@ def test_scrollable_region_focusable_tabela_wrap_focavel():
     com nome acessivel, para quem nao usa mouse conseguir rolar."""
     from pathlib import Path
 
-    html = (Path(__file__).resolve().parent.parent / "docs" / "index.html").read_text(
-        encoding="utf-8"
-    )
+    html = (Path(__file__).resolve().parent.parent / "docs" / "index.html").read_text(encoding="utf-8")
     assert 'class="tabela-wrap" tabindex="0" role="region" aria-label=' in html
