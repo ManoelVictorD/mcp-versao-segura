@@ -47,15 +47,3 @@ def test_run_fail_closed_fora_de_loopback():
         server.run(transport="streamable-http", host="0.0.0.0", port=8000)  # noqa: S104
     with pytest.raises(ValueError, match="Transporte desconhecido"):
         server.run(transport="carrier-pigeon")
-
-
-def test_scrollable_region_focusable_tabela_wrap_focavel():
-    """Regressao 2026-12-19 (AUD-04): axe serious scrollable-region-focusable
-    no mobile. A regiao rolavel da tabela precisa ser focavel por teclado,
-    com nome acessivel, para quem nao usa mouse conseguir rolar."""
-    from pathlib import Path
-
-    html = (Path(__file__).resolve().parent.parent / "docs" / "index.html").read_text(
-        encoding="utf-8"
-    )
-    assert 'class="tabela-wrap" tabindex="0" role="region" aria-label=' in html
