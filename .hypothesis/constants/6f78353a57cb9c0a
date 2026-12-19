@@ -1,4 +1,0 @@
-# file: /home/hatch/workspace/goals/seven-per-day-github-projects-program/hidden_files/aplicacao-especialistas-2026-12-18/work-grupo4/mcp-versao-segura/src/mcp_versao_segura/__main__.py
-# hypothesis_version: 6.177.1
-
-[8000, 65535, '--host', '--port', '--transport', '--version', '127.0.0.1', '::1', '__main__', 'localhost', 'mcp-versao-segura', 'sse', 'stdio', 'store_true', 'streamable-http']

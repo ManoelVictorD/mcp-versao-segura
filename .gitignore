@@ -26,3 +26,6 @@ Thumbs.db
 # Ferramentas de teste / fuzz
 tools-axe/node_modules/
 crash-*
+
+# Caches de ferramenta (nunca versionar)
+.mypy_cache/
