@@ -46,7 +46,9 @@ def verificar(url: str) -> list[str]:
             pagina = navegador.new_page(viewport={"width": largura, "height": altura})
             pagina.on("console", lambda m, mensagens=mensagens: mensagens.append(f"console.{m.type}: {m.text}"))
             pagina.on("pageerror", lambda e, mensagens=mensagens: mensagens.append(f"pageerror: {e}"))
-            pagina.on("requestfailed", lambda r, mensagens=mensagens: mensagens.append(f"requestfailed: {r.url} {r.failure}"))
+            pagina.on(
+                "requestfailed", lambda r, mensagens=mensagens: mensagens.append(f"requestfailed: {r.url} {r.failure}")
+            )
             pagina.goto(url, wait_until="networkidle")
             pagina.wait_for_timeout(600)
             try:

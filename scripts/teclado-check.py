@@ -9,11 +9,7 @@ import sys
 
 raiz = pathlib.Path(__file__).resolve().parent.parent
 candidatos = sorted(
-    (
-        a
-        for a in raiz.rglob("index.html")
-        if "node_modules" not in a.parts and "coverage" not in a.parts
-    ),
+    (a for a in raiz.rglob("index.html") if "node_modules" not in a.parts and "coverage" not in a.parts),
     key=lambda a: len(a.parts),
 )
 alvo = candidatos[0] if candidatos else None
