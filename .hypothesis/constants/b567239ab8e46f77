@@ -1,4 +1,0 @@
-# file: /home/hatch/workspace/github-repos/mcp-versao-segura/src/mcp_versao_segura/validation.py
-# hypothesis_version: 6.177.1
-
-[120, 65536, '-', '..', 'alta', 'baixa', 'before', 'config_json', 'config_json vazio', 'crítica', 'forbid', 'mista', 'média', 'nome', 'nome deve ser texto', 'severidade', 'todas', 'v', 'versao_instalada']
