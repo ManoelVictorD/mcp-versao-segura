@@ -43,3 +43,13 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 | AUD-07 Full-stack | PASSA | Fluxos exercitados pela suíte completa verde (72 passed) após a remoção do cache. |
 | AUD-08 Arsenal/referências | PASSA | Higiene de repositório aplicada: cache gerado nunca versionado (`.ruff_cache/`, `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.hypothesis/` no `.gitignore`). |
 | AUD-09 Cético independente | PASSA | Re-conferência por `git status`: exatamente 28 deleções `.ruff_cache/` + 12 deleções `.hypothesis/`, `.gitignore` e os dois docs de auditoria; nenhum arquivo inesperado. |
+
+## Correção 2026-12-19: região rolável focável (AUD-04)
+
+HEAD base auditado: `91d433edea472337d8f3d627012ad69dc7c30ce4` (local igual ao remoto no início do trabalho).
+
+Erro: axe serious `scrollable-region-focusable` x1 no mobile-390 na captura ao vivo do Pages. A `.tabela-wrap` rola na horizontal e não era focável, então quem navega por teclado não conseguia rolar a tabela.
+
+Correção: `tabindex="0" role="region" aria-label` na `.tabela-wrap` de `docs/index.html`, mesmo padrão já usado nas tabelas da cesta-que-troca. Sem regra axe desativada e sem exceção.
+
+Evidência: antes, axe ao vivo com 1 violação serious no mobile; depois, servindo `docs/` localmente sem interceptação, axe zero nos 3 viewports (1440, 768, 390), console zero, CLS 0,005 no desktop e 0 nos demais, overflow horizontal 0. Capturas antes e depois olhadas: sem sobreposição, sem corte e sem texto fora de card. Teste de regressão nomeado pelo erro em `tests/test_regressão_auditoria.py`; suíte completa 73 passed.
