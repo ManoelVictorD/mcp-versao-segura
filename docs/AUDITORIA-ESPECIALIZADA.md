@@ -65,3 +65,31 @@ Erro: axe serious `scrollable-region-focusable` x1 no mobile-390 na captura ao v
 Correção: `tabindex="0" role="region" aria-label` na `.tabela-wrap` de `docs/index.html`, mesmo padrão já usado nas tabelas da cesta-que-troca. Sem regra axe desativada e sem exceção.
 
 Evidência: antes, axe ao vivo com 1 violação serious no mobile; depois, servindo `docs/` localmente sem interceptação, axe zero nos 3 viewports (1440, 768, 390), console zero, CLS 0,005 no desktop e 0 nos demais, overflow horizontal 0. Capturas antes e depois olhadas: sem sobreposição, sem corte e sem texto fora de card. Teste de regressão nomeado pelo erro em `tests/test_regressão_auditoria.py`; suíte completa 73 passed.
+
+## 2026-12-23: AUD-04 CLS do estado inicial (correção na mesma passada)
+
+Erro: CLS local de 0,103 em 320 px, acima do orçamento de 0,1, com
+deslocamento da descrição do hero. Causa provada servindo o snapshot:
+o número "validade da base" nascia com um traço e a data 16/01/2027,
+vinda do carregamento assíncrono da base, alargava a grade de números
+pelo conteúdo mínimo; em 320 px a descrição do hero mudou de largura
+(de 280 para 295,7 px) e subiu 31,3 px, medido nos retângulos
+anterior e atual do evento de layout shift. Correção na causa, sem
+mudar a identidade visual: estado inicial pré-renderizado no HTML
+(validade da base e veredito inicial do exemplo padrão, idênticos ao
+que o JavaScript escreve) e itens da grade do hero com largura mínima
+zero, para o conteúdo mínimo nunca expandir a coluna. O conteúdo
+principal existe sem JavaScript. Regressão nomeada:
+`tests/test_regressao_cls_estado_inicial.py`, falhando antes e
+passando depois.
+
+CLS local antes e depois, nas 10 larguras (320, 390, 430, 768, 1024,
+1280, 1440, 1920, celular em paisagem 844x390, tablet em paisagem
+1024x768): antes 0,1031, 0,0000, 0,0000, 0,0000, 0,0019, 0,0008,
+0,0054, 0,0100, 0,0000 e 0,0020; depois 0,0000 em todas. Rolagem
+horizontal zero nas 10 larguras, axe sem violações em 390, 768 e
+1440 px e console sem erro.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-04 Acessibilidade e performance visual | PASSA (pós-correção) | CLS 0,0000 nas 10 larguras, axe limpo, regressão nomeada |
