@@ -74,3 +74,7 @@ Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 202
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA — Onda G5, 2026-12-19.
+
+## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
+
+ESP-20 PASSA em 2026-12-23: runbook generico substituido por roteiro especifico do mcp-versao-segura, com sintomas de snapshot vencido e redacao da conferencia de configuracao, comandos reais check_frescor.py, check_data.py, update_snapshot.py e sync_demo_data.py, rollback de pacote e snapshot juntos e limiar de 1% do docs/SLO.md. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
