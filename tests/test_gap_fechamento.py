@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from mcp_versao_segura import tools as t
 from mcp_versao_segura.rate_limit import LIMITE_POR_MINUTO, LIMITER, RateLimiter
@@ -58,7 +59,7 @@ def test_estresse_e_spike_rate_limit_falha_fechado():
     def tentar():
         try:
             limiter2.check("tool")
-        except Exception:
+        except Exception:  # noqa: BLE001 - contagem do spike
             return
         with trava:
             aceitas.append(1)
@@ -97,14 +98,19 @@ def test_dispositivo_e_usabilidade_da_demo():
     assert 'lang="pt-BR"' in html
     assert 'name="viewport"' in html
     assert "skip-link" in html or "Pular" in html
-    css = (RAIZ / "docs" / "styles.css").read_text(encoding="utf-8")
-    assert "forced-colors: active" in css
+    css = (RAIZ / "docs" / "styles.css").read_text(encoding="utf-8") + (RAIZ / "docs" / "elevacao-a11y.css").read_text(
+        encoding="utf-8"
+    )
+    assert "forced-colors" in css
     assert "Highlight" in css
 
 
 def test_migracao_de_base_versao_nova_carrega_e_antiga_reprova(tmp_path):
-    base = json.loads((RAIZ / "src" / "mcp_versao_segura" / "data" / "snapshot.json").read_text(encoding="utf-8")) \
-        if (RAIZ / "src" / "mcp_versao_segura" / "data" / "snapshot.json").exists() else None
+    base = (
+        json.loads((RAIZ / "src" / "mcp_versao_segura" / "data" / "snapshot.json").read_text(encoding="utf-8"))
+        if (RAIZ / "src" / "mcp_versao_segura" / "data" / "snapshot.json").exists()
+        else None
+    )
     if base is None:
         pytest.skip("base com outro nome; migracao coberta pela carga padrao")
     nova = dict(base)
@@ -113,14 +119,14 @@ def test_migracao_de_base_versao_nova_carrega_e_antiga_reprova(tmp_path):
     loja = SnapshotStore(destino)
     assert loja is not None
     destino.write_text("{quebrado", encoding="utf-8")
-    with pytest.raises(Exception):
+    with pytest.raises((ValueError, json.JSONDecodeError)):
         SnapshotStore(destino)
 
 
 def test_caos_base_invalida_e_entrada_quebrada():
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         ConsultarArgs(nome="")
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         ConsultarArgs(nome="ok", campo_extra="x")
 
 
