@@ -12,7 +12,7 @@
     },
     {
       "data": "2026-12-15",
-      "explicacao_simples": "Não é uma versão com bug: é um pacote feito para comprometer a máquina de quem instala como complemento do agente. Não existe versão segura dele — a proteção é não instalar pacote MCP de origem não verificada.",
+      "explicacao_simples": "Não é uma versão com bug: é um pacote feito para comprometer a máquina de quem instala como complemento do agente. Não existe versão segura dele, a proteção é não instalar pacote MCP de origem não verificada.",
       "id": "MAL-2026-21794",
       "observacao": "Sinalizado em 15/12/2026 como comprometimento total da máquina. A fonte não informa o nome do pacote; esta base não inventa nome nem versão.",
       "servidor": "pacote MCP malicioso (nome não informado na fonte)",
@@ -22,7 +22,7 @@
     }
   ],
   "fonte_data": "2026-12-17",
-  "fonte_nome": "Releases oficiais v2.7.0 (05/12/2026) e v2.8.0 (11/12/2026) do projeto MCP (modelcontextprotocol/servers), conferidas na fonte primária em 17/12/2026; CVE-2026-143959 e MAL-2026-21794 seguem só do registro de 15/12/2026, sem servidor/versão nomeados — não inventados",
+  "fonte_nome": "Releases oficiais v2.7.0 (05/12/2026) e v2.8.0 (11/12/2026) do projeto MCP (modelcontextprotocol/servers), conferidas na fonte primária em 17/12/2026; CVE-2026-143959 e MAL-2026-21794 seguem só do registro de 15/12/2026, sem servidor/versão nomeados, não inventados",
   "fonte_tipo": "primaria",
   "fonte_url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0",
   "gerado_em": "2026-12-17",
@@ -50,7 +50,7 @@
       "explicacao_simples": "Um repositório malicioso podia fazer o servidor de git executar comandos na sua máquina só pela configuração dele. Os 5 advisories críticos da release de 05/12/2026 eram todos deste servidor.",
       "fonte_data": "2026-12-05",
       "nome": "mcp-server-git",
-      "observacao": "A v2.7.0 do projeto MCP (05/12/2026) corrigiu 32 advisories, 5 críticos todos no mcp-server-git; a v2.8.0 (11/12/2026) completou correções que a anterior deixou abertas — por isso a versão recomendada é a 2.8.0, não só a 2.7.0. As versões são as das releases do projeto MCP registradas na fonte.",
+      "observacao": "A v2.7.0 do projeto MCP (05/12/2026) corrigiu 32 advisories, 5 críticos todos no mcp-server-git; a v2.8.0 (11/12/2026) completou correções que a anterior deixou abertas, por isso a versão recomendada é a 2.8.0, não só a 2.7.0. As versões são as das releases do projeto MCP registradas na fonte.",
       "severidade": "crítica",
       "tipo_falha": "execução de comando via configuração do repositório",
       "versao_corrigida": "2.7.0",

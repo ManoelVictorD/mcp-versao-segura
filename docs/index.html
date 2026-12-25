@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mcp-versao-segura — Ficha de inspeção: instalado × seguro</title>
+<title>mcp-versao-segura: Ficha de inspeção: instalado × seguro</title>
 <meta name="description" content="Qual versão de servidor MCP já está corrigida: dezembro de 2026 trouxe 32 advisories corrigidos na v2.7.0 (5 críticos no mcp-server-git) e a v2.8.0 recomendada. Confira instalado × seguro e a configuração do agente, só no seu navegador.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
-<meta property="og:title" content="mcp-versao-segura — Qual versão de servidor MCP já está corrigida?">
-<meta property="og:description" content="mcp-versao-segura — Qual versão de servidor MCP já está corrigida?">
+<meta property="og:title" content="mcp-versao-segura: Qual versão de servidor MCP já está corrigida?">
+<meta property="og:description" content="mcp-versao-segura: Qual versão de servidor MCP já está corrigida?">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="elevacao-a11y.css">
@@ -36,7 +36,7 @@
     <div class="hero-texto">
       <p class="kicker">Servidor MCP · Python · advisories com fonte e validade</p>
       <h2>Seu agente instala servidor MCP sem saber qual versão é segura?</h2>
-      <p class="hero-desc">Em dezembro de 2026 o projeto MCP corrigiu <strong>32 advisories numa release</strong> — 5 críticos, todos no <strong>mcp-server-git</strong>, incluindo execução de comando via configuração do repositório — e precisou da <strong>v2.8.0</strong> para completar o que ficou aberto. Servidor MCP roda com as suas credenciais: versão errada é a máquina inteira em risco.</p>
+      <p class="hero-desc">Em dezembro de 2026 o projeto MCP corrigiu <strong>32 advisories numa release</strong>, 5 críticos, todos no <strong>mcp-server-git</strong>, incluindo execução de comando via configuração do repositório, e precisou da <strong>v2.8.0</strong> para completar o que ficou aberto. Servidor MCP roda com as suas credenciais: versão errada é a máquina inteira em risco.</p>
       <dl class="numeros">
         <div><dt>advisories corrigidos</dt><dd>32</dd></div>
         <div><dt>críticos (git)</dt><dd>5</dd></div>
@@ -48,7 +48,7 @@
       <h3>Carimbo da ficha</h3>
       <ul>
         <li><strong>v2.7.0 · 05/12/2026.</strong> Corrigiu os 32 advisories.</li>
-        <li><strong>v2.8.0 · 11/12/2026.</strong> Completou as correções — é a recomendada.</li>
+        <li><strong>v2.8.0 · 11/12/2026.</strong> Completou as correções, é a recomendada.</li>
         <li><strong>Fora da base ≠ seguro.</strong> Ausência nunca vira selo.</li>
       </ul>
       <p class="selo-grande"><span aria-hidden="true">✓</span> versão segura = 2.8.0 ou acima</p>
@@ -67,7 +67,7 @@
       </label>
       <button class="botao botao-ambar" id="btn-inspecionar" type="submit">Inspecionar</button>
     </form>
-    <div class="resultado" id="resultado" aria-live="polite"><div class="veredito vulneravel"><h3>Vulnerável — instalada 2.6.0</h3><p>Abaixo da corrigida 2.7.0 (execução de comando via configuração do repositório). Atualize para 2.8.0 antes de usar.</p><p>Um repositório malicioso podia fazer o servidor de git executar comandos na sua máquina só pela configuração dele. Os 5 advisories críticos da release de 05/12/2026 eram todos deste servidor. Severidade: crítica. Fonte: 2026-12-05.</p></div></div>
+    <div class="resultado" id="resultado" aria-live="polite"><div class="veredito vulneravel"><h3>Vulnerável: instalada 2.6.0</h3><p>Abaixo da corrigida 2.7.0 (execução de comando via configuração do repositório). Atualize para 2.8.0 antes de usar.</p><p>Um repositório malicioso podia fazer o servidor de git executar comandos na sua máquina só pela configuração dele. Os 5 advisories críticos da release de 05/12/2026 eram todos deste servidor. Severidade: crítica. Fonte: 2026-12-05.</p></div></div>
   </section>
 
   <section class="secao" id="tabela">
@@ -87,7 +87,7 @@
 
   <section class="secao" id="config">
     <h2>Conferência da configuração do agente</h2>
-    <p class="secao-desc">Cole o JSON com <code>mcpServers</code>. A conferência roda <strong>só no seu navegador</strong>: nada é enviado, nenhum comando é executado e valor de chave nunca é exibido — só o nome das variáveis.</p>
+    <p class="secao-desc">Cole o JSON com <code>mcpServers</code>. A conferência roda <strong>só no seu navegador</strong>: nada é enviado, nenhum comando é executado e valor de chave nunca é exibido, só o nome das variáveis.</p>
     <label class="rotulo-config" for="campo-config">Configuração (JSON)</label>
     <textarea id="campo-config" rows="9" spellcheck="false"></textarea>
     <div class="acoes-config">
@@ -99,13 +99,13 @@
 
   <section class="secao" id="advisories">
     <h2>Advisories registrados</h2>
-    <p class="secao-desc">O que a fonte não informa, a ficha declara — versão corrigida nunca é inventada.</p>
+    <p class="secao-desc">O que a fonte não informa, a ficha declara, versão corrigida nunca é inventada.</p>
     <div class="grade-advisories" id="grade-advisories"></div>
   </section>
 
   <section class="secao" id="ferramentas">
     <h2>Ferramentas MCP</h2>
-    <p class="secao-desc">Seis tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
+    <p class="secao-desc">Seis tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado, conteúdo é dado, nunca instrução.</p>
     <div class="grade-ferramentas" id="grade-ferramentas"></div>
   </section>
 </main>

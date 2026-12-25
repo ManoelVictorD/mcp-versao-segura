@@ -6,7 +6,7 @@
 const FERRAMENTAS = [
   ["versao_segura_consultar(nome)", "Versão corrigida e recomendada, severidade e a falha em linguagem simples."],
   ["versao_segura_conferir_instalado(nome, versão)", "Instalado × seguro: vulnerável, atualizar ou selo de versão segura."],
-  ["versao_segura_conferir_config(config_json)", "Lote da configuração do agente, só local e redigida — segredo nunca volta."],
+  ["versao_segura_conferir_config(config_json)", "Lote da configuração do agente, só local e redigida, segredo nunca volta."],
   ["versao_segura_listar()", "Servidores e releases da base versionada."],
   ["versao_segura_advisories(severidade?)", "Advisories registrados, sem versão inventada."],
   ["versao_segura_base_info()", "Versão, validade e a invariante da base."],
@@ -52,7 +52,7 @@ function buscar(nome) {
   ) || null;
 }
 function veredito(registro, instalada) {
-  if (!registro) return ["desconhecido", "Fora da base — sem selo",
+  if (!registro) return ["desconhecido", "Fora da base, sem selo",
     "Este servidor não está na base versionada. Ausência na base não é garantia de segurança: confira a origem do pacote e os advisories oficiais antes de instalar."];
   if (!registro.versao_corrigida) return ["desconhecido", "Sem versão corrigida conhecida",
     "A fonte não informa versão corrigida; nenhuma versão é tratada como segura por esta base."];
@@ -60,12 +60,12 @@ function veredito(registro, instalada) {
     return ["desconhecido", "Versão instalada não identificada",
       `Fixe a versão na configuração. Corrigida: ${registro.versao_corrigida}; recomendada: ${registro.versao_recomendada}.`];
   if (comparar(instalada, registro.versao_corrigida) < 0)
-    return ["vulneravel", `Vulnerável — instalada ${instalada}`,
+    return ["vulneravel", `Vulnerável, instalada ${instalada}`,
       `Abaixo da corrigida ${registro.versao_corrigida} (${registro.tipo_falha}). Atualize para ${registro.versao_recomendada} antes de usar.`];
   if (comparar(instalada, registro.versao_recomendada) < 0)
-    return ["atualizar", `Corrigida, mas atualizar — instalada ${instalada}`,
+    return ["atualizar", `Corrigida, mas atualizar, instalada ${instalada}`,
       `Já passou da correção ${registro.versao_corrigida}, mas a release seguinte completou correções abertas: suba para ${registro.versao_recomendada}.`];
-  return ["segura", `✓ versão segura — instalada ${instalada}`,
+  return ["segura", `✓ versão segura, instalada ${instalada}`,
     `Na versão recomendada ${registro.versao_recomendada} ou acima, segundo esta base.`];
 }
 function mostrarVeredito(destino, registro, instalada, rotulo) {
@@ -87,8 +87,8 @@ function renderizar() {
   const corpo = document.getElementById("corpo-tabela");
   corpo.replaceChildren(...base.servidores.map((s) => {
     const linha = document.createElement("tr");
-    linha.append(el("td", "", s.nome), el("td", "versao", s.versao_corrigida || "—"),
-      el("td", "versao", s.versao_recomendada || "—"), el("td", "", s.severidade),
+    linha.append(el("td", "", s.nome), el("td", "versao", s.versao_corrigida || "-"),
+      el("td", "versao", s.versao_recomendada || "-"), el("td", "", s.severidade),
       el("td", "", s.explicacao_simples));
     return linha;
   }));
