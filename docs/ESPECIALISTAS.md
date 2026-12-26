@@ -78,3 +78,7 @@ AUD PASSA — Onda G5, 2026-12-19.
 ## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
 
 ESP-20 PASSA em 2026-12-23: runbook generico substituido por roteiro especifico do mcp-versao-segura, com sintomas de snapshot vencido e redacao da conferencia de configuracao, comandos reais check_frescor.py, check_data.py, update_snapshot.py e sync_demo_data.py, rollback de pacote e snapshot juntos e limiar de 1% do docs/SLO.md. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
+
+## ESP-01 Produto: passada de 26/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `f82625eba4d8f726b5e6e73c1e7da5f345b57cf0` e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 26/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`: feature toggles com ciclo de vida ou N/A nomeado, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade e mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
