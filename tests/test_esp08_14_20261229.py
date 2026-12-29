@@ -49,9 +49,7 @@ def test_caso_de_uso_principal_e_alternativo_sem_chute() -> None:
     nome = lista["servidores"][0]["nome"]
     achado = _payload(versao_segura_consultar(ConsultarArgs(nome=nome)))
     assert achado["encontrado"] is True
-    fora = _payload(
-        versao_segura_consultar(ConsultarArgs(nome="servidor-que-nao-existe-29-12"))
-    )
+    fora = _payload(versao_segura_consultar(ConsultarArgs(nome="servidor-que-nao-existe-29-12")))
     assert fora["encontrado"] is False
 
 
