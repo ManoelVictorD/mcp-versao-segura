@@ -116,3 +116,32 @@ Objetivo: consultas de versão concluídas antes da instalação, com veredito i
 | agente de IA | trata servidor fora da base como desconhecido, nunca como seguro | invariante declarada em todo retorno | a declaração muda a recomendação no cenário plantado |
 | mantenedor | re-cura a base nas fontes antes do vencimento | guia de re-cura com conferência | o ciclo de re-cura é curto e repetível |
 | dono da máquina | confere a configuração inteira sem expor segredo | conferência em lote redigida | a redação preserva o veredito e esconde a credencial |
+
+## ESP-01 Produto: teste de porta falsa e sensibilidade de preço de Van Westendorp (passada de 29/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem exposição feita, sem amostra coletada e sem demanda, clique ou preço afirmado como fato. As duas práticas desta passada completam as nove do catálogo ESP-01 neste repo.
+
+### Teste de porta falsa
+
+Candidata ainda sem demanda provada: aviso quando um servidor já consultado ganhar advisory novo ou mudar a versão corrigida recomendada, com fonte e data do ato novo. Ponto de entrada real na demonstração, junto ao resultado da consulta de versão e da conferência em lote da configuração do agente, sugerindo disponibilidade sem cobrar por algo inexistente. Fonte: Testing Business Ideas, seção 2.5 Fake Door.
+
+- Hipótese declarada antes da exposição: quem conferiu instalado contra seguro quer ser avisado quando a resposta envelhecer, em vez de confiar numa consulta de dezembro com a base vencendo em janeiro.
+- Limiar de decisão definido antes da exposição: construir só se, na janela registrada, os pedidos de aviso forem a maioria dos cliques na porta e houver pedidos ligados a mais de um servidor da base; expostos, cliques e pedidos anotados antes de decidir.
+- Clique leva a aviso honesto de que ainda não existe, com pedido de aviso opcional, sem cobrança e sem coleta além do pedido.
+- Registro do resultado: hipótese, limiar, expostos, cliques e pedidos anotados nesta seção ao fim da janela; sem exposição feita até 29/12/2026, nenhum número é afirmado e a decisão fica pendente da janela.
+- Retirada do artefato: a porta sai do ar ao fim da janela do teste, construída ou não a candidata, sem manter promessa no lugar onde a necessidade aparece.
+
+### Sensibilidade de preço de Van Westendorp
+
+Decisão de preço ainda sem faixa provada. Conceito precificado declarado antes da coleta: base de versões seguras de servidor MCP mantida com validade declarada, fonte e data em cada advisory e aviso de mudança da versão corrigida. Unidade de cobrança declarada: reais por mês, por equipe que instala servidor MCP. Perfil e tamanho da amostra: desenvolvedor e time de plataforma que instala servidor MCP com as próprias credenciais; amostra alvo declarada como estimativa de coleta: 25 respondentes desse perfil, sem amostra coletada até 29/12/2026. Fonte: CRAN, pacote pricesensitivitymeter, Van Westendorp Price Sensitivity Meter Analysis.
+
+Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
+1. Barato demais a ponto de duvidar da qualidade: abaixo de que valor mensal por equipe você duvidaria que cada versão corrigida veio mesmo da fonte registrada, com data?
+2. Barato: a partir de que valor a base mantida pareceria barata diante de instalar servidor vulnerável rodando com as suas credenciais?
+3. Caro: a partir de que valor ela começaria a parecer cara, mas ainda cogitável a cada nova onda de advisories do MCP?
+4. Caro demais para considerar: acima de que valor você nem cogitaria assinar e voltaria a conferir versão por versão na mão antes de instalar?
+
+- Respostas fora da ordem crescente entre as quatro perguntas são contadas como inválidas, registradas com a contagem e excluídas das curvas por critério declarado antes da coleta, sem correção silenciosa do valor respondido.
+- Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
+- Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
+- Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
