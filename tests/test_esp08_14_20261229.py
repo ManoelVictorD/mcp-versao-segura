@@ -9,6 +9,7 @@ import json
 import threading
 
 import pytest
+from pydantic import ValidationError
 
 from mcp_versao_segura.rate_limit import RateLimiter, RateLimitError
 from mcp_versao_segura.tools import versao_segura_consultar, versao_segura_listar
@@ -55,7 +56,7 @@ def test_caso_de_uso_principal_e_alternativo_sem_chute() -> None:
 
 
 def test_adivinhacao_de_erro_nome_vazio_e_longo() -> None:
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         ConsultarArgs(nome="")
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         ConsultarArgs(nome="x" * 5000)
