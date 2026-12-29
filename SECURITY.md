@@ -15,3 +15,12 @@ Use o **Private Vulnerability Reporting** deste repositório (aba Security → R
 ## Versões suportadas
 
 A versão mais recente da branch `main` e a base de dados mais recente (`data/snapshot.json`, dentro da validade). Correção de segurança sai como nova versão, com a base revalidada.
+
+## Conferir a base e a release (29/12/2026, SSDF PS.2)
+
+A release por tag SemVer traz `sbom.spdx.json` atestado pelo workflow.
+Verificação: `gh attestation verify sbom.spdx.json --repo
+ManoelVictorD/mcp-versao-segura`, com o arquivo baixado da release. Sem
+atestação válida, não confie nem no código nem na base que acompanha a
+versão. Revisão do processo de assinatura a cada rotação, com conferência
+das permissões do workflow de release.

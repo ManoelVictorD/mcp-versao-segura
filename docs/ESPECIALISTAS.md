@@ -86,3 +86,24 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `f82625eba4d8f726b5e
 ## ESP-01 Produto: passada de 29/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `dcf4f6d9d01aed2bf10b39af616537bb4828ce47` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 29/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## ESP-08 a ESP-14, 29/12/2026, sobre a consulta de versão
+
+HEAD base `85fcd5ab7b2c65ac76b87c1916f30e7454478ad8`, conferido no remoto
+antes de editar. O produto responde antes da instalação, então a passada
+cobrou a consulta, o limite e a origem da base.
+
+Sem desktop e sem aparelho: ESP-08 é N/A por não haver Electron ou janela,
+e ESP-09 é N/A por não haver firmware ou dispositivo, ambos buscados em
+código e dependências, não presumidos. ESP-10 é N/A com decisão em
+`docs/SLO.md`: stdio local e página estática, sem demanda variável nossa e
+sem Kubernetes para orçamento de pods. ESP-11 PASSA na corrida: 40 fios
+simultâneos contra teto de 10 consomem exatamente 10 e recusam 30, sem
+bloquear outra ferramenta; poluição de parâmetro HTTP é N/A sem servidor
+HTTP próprio. ESP-12 PASSA pela integridade da release e da base em
+`SECURITY.md`; autorização por objeto é N/A sem contas nem objetos de
+usuário, pois a base é pública e igual para quem consulta. ESP-13 PASSA
+com prazo zero da configuração apresentada em `PRIVACY.md`. ESP-14 PASSA
+com caso de uso de quem vai instalar: servidor encontrado, servidor fora da
+base sem chute de segurança e nome vazio ou longo como erro provável, em
+`tests/test_esp08_14_20261229.py`.
