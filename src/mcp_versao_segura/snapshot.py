@@ -170,7 +170,7 @@ def validar_snapshot(dados: dict) -> list[str]:
             if date.fromisoformat(dados["validade_ate"]) < date.fromisoformat(dados["gerado_em"]):
                 problemas.append("validade_ate anterior a gerado_em")
         except ValueError:
-            pass
+            pass  # data fora do ISO já entrou em problemas na varredura acima
     servidores = dados.get("servidores") or []
     if not servidores:
         problemas.append("base sem servidores")

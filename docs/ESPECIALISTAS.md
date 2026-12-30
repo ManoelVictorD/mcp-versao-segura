@@ -107,3 +107,9 @@ com prazo zero da configuração apresentada em `PRIVACY.md`. ESP-14 PASSA
 com caso de uso de quem vai instalar: servidor encontrado, servidor fora da
 base sem chute de segurança e nome vazio ou longo como erro provável, em
 `tests/test_esp08_14_20261229.py`.
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+Resultado: ESP-15 N/A, ESP-16 PASSA, ESP-17 PASSA, ESP-18 PASSA, ESP-19 PASSA, ESP-20 PASSA, ESP-21 N/A.
+
+A pergunta que este servidor responde é se a versão instalada já está corrigida; errar para o lado seguro é o dano, porque a pessoa instala achando que saiu do risco. ESP-16 já passava e foi conferido, título único e descritivo na ficha de inspeção. ESP-15 é N/A nomeado após busca por `img`, `picture`, fundo raster e `new Image`: sem imagem de conteúdo na página, apenas baselines visuais fora da interface, logo sem superfície para `srcset` e `sizes`. Em ESP-17, o `except ValueError` com `pass` na validação do snapshot ganhou o motivo no lugar, pois data fora do formato ISO já entra na lista de problemas na varredura anterior; o arquivo ilegível do `check-links.py` também foi declarado, e a recusa esperada do teste de nome hostil já trazia justificativa própria. ESP-18 criou `.env.example` com `CHROMIUM_EXECUTABLE` e `CI`, registrou o `PYTHONPATH` montado pelos testes e fechou o `.gitignore` para `.env` e variantes preservando o exemplo. ESP-19 já estava conforme e foi relido: só `pull_request`, bloqueio em severidade alta e SHA completo da action. ESP-21 é N/A nomeado com busca feita: nenhum treino, inferência, embedding ou biblioteca de modelo; a resposta vem de base versionada com fonte, data e validade, conferida por validação determinística.

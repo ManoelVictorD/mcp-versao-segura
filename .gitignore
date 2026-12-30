@@ -29,3 +29,8 @@ crash-*
 
 # Caches de ferramenta (nunca versionar)
 .mypy_cache/
+
+# Ambiente local nunca vai para o repositorio; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example

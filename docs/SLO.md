@@ -18,3 +18,7 @@ exatamente o teto em teste de 29/12/2026, para o agente em loop não virar
 rajada contra a base local. Pico de leitura da página é do GitHub Pages.
 Não há Kubernetes nem réplica no repositório, buscado em 29/12/2026, logo
 orçamento de interrupção de pods é N/A por superfície inexistente.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-30)
+
+Neste repositório, chamar uma pessoa exige urgência, ação possível e impacto visível juntos. Urgência é a base respondendo que uma versão vulnerável está corrigida, ou servindo dado vencido como se estivesse dentro da validade. Ação possível é quem atender conseguir retirar a resposta, rebaixar o rótulo da fonte ou publicar base corrigida antes de mais instalações. Impacto visível é o usuário vendo o selo de seguro e instalando o servidor exposto. Servidor fora da base respondido com honestidade, fonte secundária bem rotulada e falha de ferramenta de QA não chamam ninguém; viram registro, porque não afirmam segurança que não existe.
