@@ -145,3 +145,45 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta, MoSCoW, RICE, OKR e mapeamento de histórias (passada de 02/01/2027)
+
+### Análise conjunta de escolha
+
+Desenho de análise conjunta (conjoint analysis) deste produto, com atributos e níveis para a escolha da equipe que instala servidor MCP: cobertura da base (só servidores mais instalados, catálogo amplo com validade declarada, catálogo amplo com aviso de mudança da versão corrigida), resposta da consulta (versão corrigida, versão corrigida com fonte e data do advisory, veredito instalado contra seguro com fonte, data e validade da base), onde roda (só stdio local, stdio e streamable-http em localhost, hospedado para a equipe), preço por equipe e por mês (três faixas em reais, da gratuita local à hospedada com aviso). Tarefas com três pacotes de instalação e a opção de continuar instalando sem consultar, que é o risco real de hoje. A utilidade parcial mostra se fonte e data valem mais que cobertura, e em que faixa o aviso de mudança paga o hospedado. Nenhum respondente coletado: o desenho fica registrado para a coleta não virar pergunta solta sobre preço. Fonte do método: Green e Srinivasan, Conjoint Analysis in Consumer Research. Nenhum número de preferência é afirmado antes da coleta: atributo, nível e tarefa ficam declarados para a utilidade parcial nascer da escolha, e não de opinião sobre item solto.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fixo que manda nesta priorização: ciclo de advisories de servidores MCP com validade declarada da base, revisada a cada re-cura nas fontes. Fonte do método: Clegg e Barker, MoSCoW prioritisation do método DSDM. Com data que não anda, a pergunta deixa de ser o que é bom e passa a ser o que precisa existir quando o prazo chegar.
+
+Must have, sem o que o prazo chega e o produto falha: consulta de versão antes da instalação com veredito instalado contra seguro, fonte e data em cada advisory e resposta de base vencida quando a validade passar.
+Should have, importante e esperado, mas o prazo não quebra sem ele: leitura da configuração inteira do agente apontando o servidor vulnerável escondido entre vários, sem vazar credencial da configuração.
+Could have, entra se sobrar fôlego depois do Must e do Should provados: aviso quando a versão corrigida de um servidor já consultado mudar na fonte.
+Won't have neste ciclo, fora por decisão registrada e não por esquecimento: instalação automática da versão corrigida e escrita na configuração do agente, porque responder com prova é o produto e mexer na máquina alheia não é.
+
+### Pontuação RICE
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| exemplos de consulta por servidor mais instalado | 700 | 1 | 90% | 1 | 630 | exemplo pronto encurta a primeira consulta de quem acabou de ligar o agente |
+| leitura da configuração inteira com veredito por servidor | 600 | 3 | 80% | 3 | 480 | um servidor vulnerável entre dez bons é exatamente o que a consulta avulsa não vê |
+| relatório de consultas para a revisão de segurança da equipe | 350 | 1 | 90% | 1 | 315 | prova do que foi consultado antes de instalar é o que auditoria pede |
+| aviso de mudança da versão corrigida já consultada | 450 | 2 | 70% | 2 | 315 | advisory atualizado depois da instalação muda o veredito sem ninguém saber |
+| base com validade por servidor em vez de validade única | 400 | 2 | 60% | 3 | 160 | servidor parado e servidor ativo envelhecem em ritmos diferentes |
+
+Ordenação resultante: 1º exemplos de consulta por servidor mais instalado (630); 2º leitura da configuração inteira com veredito por servidor (480); 3º relatório de consultas para a revisão de segurança da equipe (315); 4º aviso de mudança da versão corrigida já consultada (315); 5º base com validade por servidor em vez de validade única (160). Limiar de corte deste ciclo: RICE de pelo menos 315; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+### OKR do ciclo
+
+Objetivo: Nenhum servidor MCP instalado com as próprias credenciais sem saber se a versão já está corrigida, com fonte e data na resposta.
+Resultados-chave: (1) linha de base hoje, seis ferramentas locais sobre base versionada com validade entregues, sem leitura da configuração inteira; meta, leitura com veredito por servidor entregue sem exibir credencial, coberta por teste. (2) linha de base hoje, nenhuma contagem publicada de servidores da base por validade; meta, contagem publicada e 100% das respostas com fonte, data e estado de validade. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as três primeiras da ordenação entregues com CI verde e resposta de base vencida mantida.
+KR de incidente evitado não entra: sem coleta de instalação, mede-se consulta provada e base com proveniência. Fonte do método: Doerr, Measure What Matters, sobre objetivos e resultados-chave.
+
+### Mapeamento de histórias do usuário
+
+Mapa de histórias (story mapping) deste produto, lido da esquerda para a direita na ordem em que a pessoa vive a tarefa. Espinha dorsal, as atividades em sequência: desconfiar de um servidor MCP antes de instalar, consultar a versão corrigida, comparar com a instalada, decidir instalar, atualizar ou esperar, e guardar a prova da consulta para a equipe. Fonte do método: Patton, User Story Mapping.
+
+Esqueleto andante, a primeira fatia horizontal que atravessa a espinha inteira e já entrega valor de ponta a ponta: consulta avulsa de um servidor com veredito, fonte, data e validade da base, porque é a decisão mínima antes de qualquer instalação.
+Fatias seguintes, em ordem de liberação e sempre cortando a espinha inteira em vez de aprofundar um ponto só: a fatia seguinte lê a configuração inteira e marca o servidor vulnerável no meio dos bons; depois vêm o aviso de mudança da versão corrigida e o relatório para revisão, que só existem sobre consultas já guardadas. História nova entra no mapa na atividade certa antes de entrar na fila, para nenhuma funcionalidade nascer fora da jornada de quem usa.
